@@ -1,0 +1,98 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5; /* Light gray background */
+  }
+  
+  .container {
+    max-width: 700px;
+    margin: 0 auto; /* Center the container horizontally */
+  }
+  
+  .card {
+    background-color: #fff; /* White card background */
+    border-radius: 5px; /* Rounded corners */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    margin-top: 50px; /* Add some margin from the top */
+    padding: 30px; /* Add some padding inside the card */
+  }
+  
+  .card-header {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px; /* Add some space below the header */
+  }
+  
+  /* Navbar styles */
+  .navbar {
+    background-color: #f8f8f8; /* Light gray navbar background */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 10px 20px; /* Add some padding to the navbar */
+  }
+  
+  .navbar-brand {
+    font-weight: bold;
+    color: #333; /* Darker text color for brand name */
+  }
+  
+  .nav-link {
+    color: #333; /* Darker text color for navigation links */
+    margin-left: 20px; /* Add some space between links */
+  }
+  
+  .nav-link.active {
+    font-weight: bold; /* Bold the active link for better visibility */
+  }
+  
+  /* Form styles */
+  .form-group {
+    margin-bottom: 15px; /* Add some space between form groups */
+  }
+  
+  .label {
+    font-weight: bold; /* Make labels stand out */
+  }
+  
+  .form-control {
+    border: 1px solid #ccc; /* Light gray border for input fields */
+    border-radius: 3px; /* Rounded corners for input fields */
+    padding: 8px 10px; /* Add some padding to input fields */
+  }
+  
+  .form-control:focus {
+    border-color: #333; /* Change border color on focus for better user experience */
+  }
+  
+  .checkbox {
+    display: flex;
+    align-items: center; /* Align label and checkbox horizontally */
+    margin-bottom: 10px; /* Add some space below the checkbox */
+  }
+  
+  .btn {
+    background-color: #4CAF50; /* Green color for the button */
+    color: white; /* White text color for the button */
+    border: none; /* Remove border for a cleaner look */
+    border-radius: 3px; /* Rounded corners for the button */
+    padding: 8px 16px; /* Add some padding to the button */
+    cursor: pointer; /* Indicate clickable behavior */
+  }
+  
+  .btn:hover {
+    background-color: #3e8e41; /* Darker green on hover for better feedback */
+  }
+  
+  /* Password toggle icon styles */
+  #togglePassword {
+    cursor: pointer; /* Indicate clickable behavior */
+    margin-left: 5px; /* Add some space between input field and icon */
+    color: #ccc; /* Light gray color for the icon */
+  }
+  
+  #togglePassword.bi-eye {
+    color: #333; /* Change color to indicate password is visible */
+  }
+  

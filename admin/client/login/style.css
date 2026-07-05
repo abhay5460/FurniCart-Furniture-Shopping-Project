@@ -1,0 +1,5 @@
+/* Legacy helpers; main auth styles live in auth-shared.css */
+::selection {
+  color: #fff;
+  background: #22c55e;
+}

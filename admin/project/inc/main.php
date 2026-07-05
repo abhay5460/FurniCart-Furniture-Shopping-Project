@@ -1,0 +1,1 @@
+<?php /* main.php — content area opened in sidebar.php, closed in footer.php */ ?>

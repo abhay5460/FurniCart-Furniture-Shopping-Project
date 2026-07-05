@@ -1,0 +1,14 @@
+/* print.css */
+@media print {
+    body * {
+      display: none;
+    }
+    
+    .main-panel {
+      display: block !important;
+    }
+  
+    .table1 {
+      display: block !important;
+    }
+  }

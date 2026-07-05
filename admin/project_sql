@@ -1,0 +1,496 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1:3306
+-- Generation Time: Feb 03, 2026 at 02:33 AM
+-- Server version: 9.1.0
+-- PHP Version: 8.3.14
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `project`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin`
+--
+
+DROP TABLE IF EXISTS `admin`;
+CREATE TABLE IF NOT EXISTS `admin` (
+  `admin_id` int NOT NULL AUTO_INCREMENT,
+  `admin_name` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `admin_email` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `admin_password` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  PRIMARY KEY (`admin_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admin`
+--
+
+INSERT INTO `admin` (`admin_id`, `admin_name`, `admin_email`, `admin_password`) VALUES
+(1, 'abhay', 'abhaygajjar1@gmail.com', 'Abhay@123');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `category`
+--
+
+DROP TABLE IF EXISTS `category`;
+CREATE TABLE IF NOT EXISTS `category` (
+  `category_id` int NOT NULL AUTO_INCREMENT,
+  `category_name` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  PRIMARY KEY (`category_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table Structure for table 'order tracking'
+--
+
+CREATE TABLE IF NOT EXISTS `order_tracking` (
+        `tracking_id`    INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        `order_id`       INT NOT NULL,
+        `customer_id`    INT NOT NULL,
+        `status`         ENUM('Placed','Confirmed','Packed','Shipped','Delivered','Cancelled') NOT NULL DEFAULT 'Placed',
+        `status_message` VARCHAR(255) NOT NULL DEFAULT '',
+        `updated_at`     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX (`order_id`), INDEX (`customer_id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
+-- Dumping data for table `category`
+--
+
+INSERT INTO `category` (`category_id`, `category_name`) VALUES
+(1, 'sofa'),
+(2, 'stool'),
+(3, 'diningTable'),
+(4, 'bed'),
+(5, 'WardDrope');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `city`
+--
+
+DROP TABLE IF EXISTS `city`;
+CREATE TABLE IF NOT EXISTS `city` (
+  `city_id` int NOT NULL AUTO_INCREMENT,
+  `city_name` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `state_id` int NOT NULL,
+  PRIMARY KEY (`city_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `city`
+--
+
+INSERT INTO `city` (`city_id`, `city_name`, `state_id`) VALUES
+(1, 'Ahmedabad', 1),
+(2, 'Surat', 1),
+(3, 'Vadodara', 1),
+(4, 'Mumbai', 3),
+(5, 'Pune', 3),
+(6, 'New Delhi', 2),
+(7, 'Mandoli', 2);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `country`
+--
+
+DROP TABLE IF EXISTS `country`;
+CREATE TABLE IF NOT EXISTS `country` (
+  `country_id` int NOT NULL AUTO_INCREMENT,
+  `country_name` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  PRIMARY KEY (`country_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `country`
+--
+
+INSERT INTO `country` (`country_id`, `country_name`) VALUES
+(1, 'india');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `customer`
+--
+
+DROP TABLE IF EXISTS `customer`;
+CREATE TABLE IF NOT EXISTS `customer` (
+  `customer_id` int NOT NULL AUTO_INCREMENT,
+  `customer_name` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `customer_email` varchar(25) COLLATE utf8mb4_general_ci NOT NULL,
+  `customer_mobileno` varchar(15) COLLATE utf8mb4_general_ci NOT NULL,
+  `customer_address` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `pincode` int NOT NULL,
+  `city_id` int NOT NULL,
+  PRIMARY KEY (`customer_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `customer`
+--
+
+INSERT INTO `customer` (`customer_id`, `customer_name`, `customer_email`, `customer_mobileno`, `customer_address`, `pincode`, `city_id`) VALUES
+(1, 'Arjun Mehta', 'arjun.mehta@gmail.com', '+919812345671', 'A-101 Shivalik Residency, Ahmedabad', 380015, 1),
+(2, 'Karan Joshi', 'karan.joshi@gmail.com', '+919812345672', 'B-204 Palm Greens, Surat', 395007, 2),
+(3, 'Nisha Patel', 'nisha.patel@gmail.com', '+919812345673', 'C-305 Riverfront Heights, Vadodara', 390001, 3),
+(4, 'Rahul Desai', 'rahul.desai@gmail.com', '+919812345674', 'D-406 Shreeji Complex, Rajkot', 360001, 1),
+(5, 'Sneha Shah', 'sneha.shah@gmail.com', '+919812345675', 'E-507 Akshar Avenue, Gandhinagar', 382421, 2),
+(6, 'Yash Trivedi', 'yash.trivedi@gmail.com', '+919812345676', 'F-608 Orchid Residency, Bhavnagar', 364001, 3),
+(7, 'Krupa Modi', 'krupa.modi@gmail.com', '+919812345677', 'G-709 Silver Oak, Ahmedabad', 380061, 1),
+(8, 'Harsh Vyas', 'harsh.vyas@gmail.com', '+919812345678', 'H-810 Green Valley, Surat', 395009, 2),
+(9, 'Pooja Dave', 'pooja.dave@gmail.com', '+919812345679', 'I-911 Tulsi Residency, Jamnagar', 361001, 3),
+(10, 'Amit Chauhan', 'amit.chauhan@gmail.com', '+919812345680', 'J-112 Royal Palace, Ahmedabad', 380054, 1),
+(11, 'Ritika Bhatt', 'ritika.bhatt@gmail.com', '+919812345681', 'K-213 Aaryan Homes, Vadodara', 390020, 2),
+(12, 'Dhruv Patel', 'dhruv.patel@gmail.com', '+919812345682', 'L-314 Shyam Villa, Rajkot', 360005, 3),
+(13, 'Komal Shah', 'komal.shah@gmail.com', '+919812345683', 'M-415 Orchid Green, Surat', 395010, 1),
+(14, 'Parth Mehta', 'parth.mehta@gmail.com', '+919812345684', 'N-516 Krishna Heights, Ahmedabad', 380058, 2),
+(15, 'Ishita Joshi', 'ishita.joshi@gmail.com', '+919812345685', 'O-617 Sunshine Residency, Anand', 388001, 3),
+(16, 'Devansh Patel', 'devansh.patel@gmail.com', '+919812345686', 'P-718 Harmony Homes, Gandhinagar', 382010, 1),
+(17, 'Mansi Trivedi', 'mansi.trivedi@gmail.com', '+919812345687', 'Q-819 Shree Apartment, Ahmedabad', 380051, 2),
+(18, 'Jay Shah', 'jay.shah@gmail.com', '+919812345688', 'R-920 Pearl Residency, Surat', 395006, 3),
+(19, 'Priyal Desai', 'priyal.desai@gmail.com', '+919812345689', 'S-121 Lotus Heights, Vadodara', 390007, 1),
+(20, 'Tushar Modi', 'tushar.modi@gmail.com', '+919812345690', 'T-222 Green City, Rajkot', 360007, 2),
+(21, 'Nirav Patel', 'nirav.patel@gmail.com', '+919812345691', 'U-323 Royal Residency, Ahmedabad', 380009, 3),
+(22, 'Heena Shah', 'heena.shah@gmail.com', '+919812345692', 'V-424 Park View, Surat', 395004, 1),
+(23, 'Rohan Mehta', 'rohan.mehta@gmail.com', '+919812345693', 'W-525 Silver Residency, Bhuj', 370001, 2),
+(24, 'Kajal Joshi', 'kajal.joshi@gmail.com', '+919812345694', 'X-626 Shree Hari Homes, Ahmedabad', 380013, 3),
+(25, 'Sagar Patel', 'sagar.patel@gmail.com', '+919812345695', 'Y-727 Urban Heights, Gandhinagar', 382024, 1),
+(26, 'Bhavya Shah', 'bhavya.shah@gmail.com', '+919812345696', 'Z-828 Galaxy Residency, Surat', 395003, 2),
+(27, 'Meet Trivedi', 'meet.trivedi@gmail.com', '+919812345697', 'A-129 Sapphire Homes, Vadodara', 390015, 3),
+(28, 'Khushi Desai', 'khushi.desai@gmail.com', '+919812345698', 'B-230 Emerald Residency, Rajkot', 360004, 1),
+(29, 'Ankit Sharma', 'ankit.sharma@gmail.com', '+919812345699', 'C-331 Prime Residency, Ahmedabad', 380014, 0),
+(30, 'Riya Patel', 'riya.patel@gmail.com', '+919812345700', 'D-432 Sky Heights, Ahmedabad', 380052, 0),
+(31, 'Mohit Shah', 'mohit.shah@gmail.com', '+919812345701', 'E-533 Silver Nest, Gandhinagar', 382007, 0),
+(32, 'Neel Mehta', 'neel.mehta@gmail.com', '+919812345702', 'F-634 Lotus Residency, Surat', 395001, 0),
+(33, 'Jiya Patel', 'jiya.patel@gmail.com', '+919812345703', 'G-735 Orchid Homes, Vadodara', 390019, 0),
+(34, 'Aditya Joshi', 'aditya.joshi@gmail.com', '+919812345704', 'H-836 Royal Palace, Ahmedabad', 380060, 0),
+(35, 'Tanvi Shah', 'tanvi.shah@gmail.com', '+919812345705', 'I-937 Green Avenue, Rajkot', 360002, 0),
+(36, 'Vraj Patel', 'vraj.patel@gmail.com', '+919812345706', 'J-1038 Harmony Residency, Ahmedabad', 380021, 0);
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `customization`
+--
+
+DROP TABLE IF EXISTS `customization`;
+CREATE TABLE IF NOT EXISTS `customization` (
+  `customization_id` int NOT NULL AUTO_INCREMENT,
+  `product_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `customization_size` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `customization_color` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `customization_date` date NOT NULL,
+  PRIMARY KEY (`customization_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `customization`
+--
+
+INSERT INTO `customization` (`customization_id`, `product_id`, `customer_id`, `customization_size`, `customization_color`, `customization_date`) VALUES
+(1, 2, 36, 'H 38 x W 24 x D 38', 'red', '2024-03-20'),
+(2, 2, 36, 'large', 'green', '2024-03-26'),
+(3, 2, 36, 'medium', 'red', '2024-04-21'),
+(4, 4, 36, 'small', 'green', '2024-04-21');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `feedback`
+--
+
+DROP TABLE IF EXISTS `feedback`;
+CREATE TABLE IF NOT EXISTS `feedback` (
+  `feedback_id` int NOT NULL AUTO_INCREMENT,
+  `product_id` int NOT NULL,
+  `feedback_description` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `feedback_date` date NOT NULL,
+  PRIMARY KEY (`feedback_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `feedback`
+--
+
+INSERT INTO `feedback` (`feedback_id`, `product_id`, `feedback_description`, `feedback_date`) VALUES
+(1, 2, 'nice chair', '2024-03-17'),
+(2, 4, 'nice quality ', '2024-04-21'),
+(3, 2, 'comfortable chair ', '2024-04-23');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `invoice`
+--
+
+DROP TABLE IF EXISTS `invoice`;
+CREATE TABLE IF NOT EXISTS `invoice` (
+  `invoice_id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `payment_id` int NOT NULL,
+  `amount` int NOT NULL,
+  PRIMARY KEY (`invoice_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `liked_pro`
+--
+
+DROP TABLE IF EXISTS `liked_pro`;
+CREATE TABLE IF NOT EXISTS `liked_pro` (
+  `like_id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL DEFAULT 0,
+  `product_id` int NOT NULL,
+  PRIMARY KEY (`like_id`),
+  UNIQUE KEY `uq_user_product` (`user_id`,`product_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- (No default wishlist rows — each user's wishlist starts empty)
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `orders`
+--
+
+DROP TABLE IF EXISTS `orders`;
+CREATE TABLE IF NOT EXISTS `orders` (
+  `order_id` int NOT NULL AUTO_INCREMENT,
+  `customer_id` int NOT NULL,
+  `order_date` date NOT NULL,
+  `order_price` int NOT NULL,
+  PRIMARY KEY (`order_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=123 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `order_details`
+--
+
+DROP TABLE IF EXISTS `order_details`;
+CREATE TABLE IF NOT EXISTS `order_details` (
+  `product_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `product_quantity` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `payment`
+--
+
+DROP TABLE IF EXISTS `payment`;
+CREATE TABLE IF NOT EXISTS `payment` (
+  `payment_id` int NOT NULL AUTO_INCREMENT,
+  `order_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `payment_date` date NOT NULL,
+  `payment_mode` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  PRIMARY KEY (`payment_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=109 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `product`
+--
+
+DROP TABLE IF EXISTS `product`;
+CREATE TABLE IF NOT EXISTS `product` (
+  `product_id` int NOT NULL AUTO_INCREMENT,
+  `product_name` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `product_size` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `product_quantity` int NOT NULL,
+  `category_id` int NOT NULL,
+  `product_price` int NOT NULL,
+  `Brand` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `Material` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `Weight` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `Roomtype` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `Warranty` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `Assembly` varchar(10) COLLATE utf8mb4_general_ci NOT NULL,
+  `pro_description` varchar(1000) COLLATE utf8mb4_general_ci NOT NULL,
+  PRIMARY KEY (`product_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `product`
+--
+
+INSERT INTO `product` (`product_id`, `product_name`, `product_size`, `product_quantity`, `category_id`, `product_price`, `Brand`, `Material`, `Weight`, `Roomtype`, `Warranty`, `Assembly`, `pro_description`) VALUES
+(1, 'sleeksofa', 'H 81 x W 191 x D 84', 1, 1, 8000, 'Trevi Furniture', 'Velvet Fabric', '38 KG', 'Living Room', '24 Months\'', 'Carpenter ', 'The Royal Comfort Sofa: Wrapped in plush velvet, it exudes luxury. Its deep blue hue adds elegance to any room. Sink into its soft cushions for ultimate relaxation. Sturdy wooden frame ensures durability. Sleek design with tapered legs for a modern touch. Perfect for both lounging and entertaining guests. Elevate your living space with timeless sophistication.'),
+(2, ' SleekCabinet  ', 'H 89 x W 76 x D 71', 1, 1, 5000, 'Brownline Interio', 'Velvet Fabric', '17 KG', 'Living Room', '12 Months\'', 'Carpenter ', 'Indulge in the luxurious feel of premium fabrics and expertly crafted frames, offering unparalleled support and durability.\r\nFrom sleek minimalist designs to plush, inviting styles, our range caters to diverse tastes and interior preferences.\r\nCreate a focal point in your room with our statement sofas, featuring striking details and impeccable craftsmanship.\r\nWhether you prefer classic neutrals or bold, vibrant hues, our extensive selection ensures there\'s a sofa to complement any décor scheme.'),
+(3, 'CozyChair  ', 'H 42 x W 30 x D 30', 1, 2, 14000, 'Dreamzz Furniture', 'Fabric', '10 KG', 'Living Room', '12 Months\'', 'Carpenter ', 'Introducing our exquisite collection of chairs, meticulously curated to elevate your living spaces with unparalleled comfort and style. Crafted from the finest materials, each chair boasts timeless design elements fused with modern sensibilities, ensuring both aesthetic appeal and durability. Whether you\'re seeking the perfect dining chair for intimate gatherings or a statement piece for your living room, our diverse range offers something for every taste and preference. From sleek and minimalist designs to plush and cozy armchairs, we strive to cater to your unique needs and preferences. Explore our selection today and discover the perfect chair to complement your home decor while providing unmatched comfort and functionality.'),
+(4, 'ClassicDrawer', 'H 94 x W 94 x D 79', 1, 1, 6000, 'Dreamzz Furniture', 'Velvet Fabric', '20 KG', 'Living Room', '12 Months\'', 'Carpenter ', 'Unwind in style with our range of luxurious sofas, designed to enhance your living space with comfort and sophistication. Handcrafted with precision and care, our sofas are a testament to timeless design and superior craftsmanship.\r\nSink into plush cushions and indulge in ultimate relaxation, while adding a touch of elegance to your home.\r\nFrom sleek and modern to timeless and traditional, our diverse range caters to every taste and interior style.\r\nChoose from an array of high-quality fabrics and finishes, ensuring durability and lasting beauty.\r\nWhether you\'re furnishing a cozy apartment or a spacious family room, our sofas offer the perfect blend of comfort and style.'),
+(5, 'StylishSettee', 'H 86 x W 69 x D 76', 1, 1, 7000, 'Trevi Furniture', 'Velvet Fabric', '25 KG', 'Living Room', '12 Months\'', 'Carpenter ', 'Discover the perfect balance of comfort and sophistication with our carefully curated sofa collection. Crafted with premium materials and impeccable attention to detail, our sofas redefine luxury living.\r\nSink into plush cushions and experience unparalleled relaxation, while adding a touch of elegance to your home décor.\r\nChoose from a variety of styles, from contemporary chic to timeless classics, to suit your personal aesthetic.\r\nOur sofas are designed with both style and functionality in mind, offering practical features and exquisite craftsmanship.'),
+(6, 'Serenity Sofa', 'H 38 x W 24 x D 38', 1, 1, 8000, 'Dreamzz Furniture', 'Fabric', '18 KG', ' Living Room', '36  Months', 'No Assembl', 'Transform your living space into a haven of relaxation and style with our exquisite sofa collection. Designed to marry form and function seamlessly, our sofas exude contemporary elegance and comfort.\r\nIndulge in the luxurious feel of premium fabrics and expertly crafted frames, offering unparalleled support and durability.\r\nFrom sleek minimalist designs to plush, inviting styles, our range caters to diverse tastes and interior preferences.\r\nCreate a focal point in your room with our statement sofas, featuring striking details and impeccable craftsmanship.'),
+(7, 'FamilyFeast ', 'H 77 x W 112 x D 112', 1, 3, 25000, 'Fabuliv', 'Sheesham Wood', '80 KG', 'Dining Room', '12 Months\'', 'Carpenter ', 'The Elegant Dining Table epitomizes refined dining with its sleek design and timeless appeal. Crafted from solid oak with a rich espresso finish, it exudes sophistication. Its rectangular shape and tapered legs create a classic silhouette that complements any decor style. Perfect for formal dinners or casual gatherings, it offers ample space for family and friends to gather. With its sturdy construction and durable materials, this table is built to last for generations.'),
+(8, ' LuxeChaise ', 'H 18 x W 16 x D 16', 1, 2, 9500, 'Woodsworth from Pepperfry', 'Sheesham Wood', '4.4 KG', 'Living Room', '36 Months\'', 'No Assembl', 'Introducing the Modern Comfort Chair, designed for both style and relaxation. Its sleek lines and minimalist design make it a versatile addition to any room. Upholstered in soft, breathable fabric, it offers a cozy seating experience. The ergonomic design provides optimal support for long hours of sitting. Whether used as an accent piece or as part of a seating arrangement, this chair combines contemporary aesthetics with comfort seamlessly.'),
+(9, 'ChicOttoman ', 'H 16 x W 16 x D 16', 1, 2, 7500, 'Amberville from Pepperfry', 'Sheesham Wood', '4.7 KG', 'Living Room', '36 Months\'', 'No Assembl', 'Step into luxury with the Luxe Lounge Chair, where comfort meets sophistication in perfect harmony. Featuring a plush velvet upholstery and gold-finished metal legs, it exudes opulence. The curved backrest and deep seat cradle your body, providing a cozy retreat. Ideal for lounging or reading, it adds a touch of glamour to any space. Elevate your home decor with this statement piece that combines style and comfort effortlessly.'),
+(10, ' CozyDining', 'H 56 x W 150 x D 76', 1, 3, 225000, 'bluewud', 'Engineered Wood', '18 KG', 'Dining Room', '24 Months\'', 'Carpenter ', 'Introducing the Modern Glass Dining Table, a statement piece that combines style and functionality seamlessly. Its tempered glass top and chrome-finished legs exude contemporary elegance. The minimalist design and clean lines make it a versatile addition to any dining space. Ideal for smaller rooms, it visually expands the area while providing ample seating space. Whether used for everyday meals or special occasions, this table sets the stage for memorable dining experiences.'),
+(11, 'ElegantRocking', 'H 18 x W 19 x D 13', 1, 2, 13500, 'bluewud', 'Engineered Wood', '18 KG', 'Dining Room', '24 Months\'', 'No Assembl', 'Meet the Cozy Corner Chair, designed for ultimate relaxation in small spaces. Its compact size and wrap-around design make it perfect for cozy nooks or reading corners. Upholstered in soft, textured fabric, it offers a comfortable seating experience. The high-density foam padding ensures lasting support and comfort. Whether used as a standalone piece or paired with a matching ottoman, this chair creates a inviting spot to unwind after a long day.'),
+(12, 'SleekTable', 'H 76.2 x W 121.92 x ', 1, 3, 23500, 'bluewud', 'Engineered Wood', '18 KG', 'Dining Room', '24 Months\'', 'Carpenter ', 'Step into luxury with the Marble-Inspired Dining Table, where opulence meets modern design. Featuring a faux marble top and sleek metal legs, it adds a touch of glamour to any dining room. The rectangular shape and spacious surface offer plenty of room for entertaining guests. Its faux marble finish captures the beauty of natural stone without the maintenance. Whether paired with upholstered chairs or sleek benches, this table creates a chic and sophisticated ambiance for formal dinners or casual brunches.'),
+(13, 'ModernGathering', ' H 74 x W 119 x D 75', 1, 3, 26500, '@home', 'Rubber Wood', '34.5 KG', 'Dining Room', '12 Months\'', 'Carpenter ', 'Meet the Rustic Farmhouse Dining Table, a charming addition to country-inspired interiors. Crafted from reclaimed wood with a distressed finish, it exudes rustic charm. The trestle base and crossbeam supports add architectural interest to the design. Perfect for family gatherings or holiday feasts, it provides a warm and inviting atmosphere. With its sturdy construction and durable materials, this table is built to withstand the test of time and create lasting memories.'),
+(14, 'ComfortRest', 'H 89 x W 160 x D 218', 1, 4, 35000, 'Wakefit', 'Engineered Wood', '103.5 KG', ' Bedroom', '12 Months\'', 'No Assembl', 'The Luxe Upholstered Bed combines comfort and style effortlessly. Upholstered in plush velvet fabric with button-tufted detailing, it exudes elegance. Its tall, wingback headboard creates a focal point in any bedroom. Crafted with a sturdy wood frame and solid wood legs, it ensures durability and stability. Available in a variety of colors, it complements a range of decor styles. Whether paired with modern or traditional furnishings, this bed transforms your bedroom into a luxurious retreat.'),
+(15, 'CozySlumber', 'H 31.5 x W 63.5 x D ', 1, 4, 32500, 'Mintwud from Pepperfry', 'Engineered Wood', '90.5 KG', 'Bedroom', '12 Months\'', 'Carpenter ', 'Introducing the Modern Platform Bed, a sleek and minimalist centerpiece for contemporary bedrooms. Featuring clean lines and a low-profile design, it adds a touch of sophistication to any space. Constructed from durable materials like metal or engineered wood, it offers lasting support. The platform base eliminates the need for a box spring, creating a streamlined look. With its versatile style and neutral finish, it blends seamlessly with existing decor. Whether in a master suite or guest room, this bed provides a comfortable and stylish foundation for restful sleep.'),
+(16, 'SleekDream', '54x75x10 (Full Size)', 1, 4, 30000, 'UrbanBed', 'Waterproof', '1.2 Kgs', 'Bedroom', '12 Months\'', 'No Assembl', 'Step into relaxation with the Coastal-Inspired Canopy Bed, where beachy vibes meet timeless elegance. Crafted from solid wood with a whitewashed finish, it evokes the serenity of coastal living. The canopy frame adds drama and dimension to the design, creating a dreamy retreat. Its tall headboard and footboard feature intricate carving details for added charm. Perfect for creating a tranquil oasis in your bedroom, it invites you to unwind and escape the stresses of daily life.'),
+(17, 'PlushRetreat', ' 39x75x8', 1, 4, 25000, 'Sleepmax', 'Pro Rebonded Foam', '133 Kgs', 'Bedroom', '7 Years\' W', 'Carpenter ', 'Meet the Rustic Farmhouse Bed, a charming addition to country-inspired bedrooms. Crafted from reclaimed wood with a weathered finish, it exudes rustic charm and character. The panel headboard and footboard showcase the natural beauty of the wood grain. With its sturdy construction and timeless design, this bed brings warmth and coziness to any space. Whether paired with plaid bedding for a farmhouse look or layered with soft linens for a more relaxed vibe, it creates a welcoming atmosphere for restful nights.'),
+(18, 'ElegantHaven', '78x82x14', 1, 4, 36000, 'Sleepwell', 'EPE Foam + Soft PU F', '6.5 Kgs', 'Bedroom', '24 Months\'', 'Carpenter ', 'Introducing the Scandinavian Style Bed, a fusion of form and function inspired by Nordic design principles. Featuring clean lines, tapered legs, and minimal ornamentation, it embodies simplicity and sophistication. Crafted from solid wood or engineered wood with a natural finish, it radiates warmth and understated elegance. The low-profile platform design offers a contemporary twist on classic Scandinavian aesthetics. Whether in a master bedroom or guest suite, this bed creates a calming retreat where you can relax and recharge in style.'),
+(19, 'SpaciousWardrobe', 'H 180 x W 124 x D 46', 1, 5, 22000, 'bluewud', 'Engineered Wood', '90 KG', 'Bedroom', ' 36 Months', 'Carpenter ', 'The Classic Armoire is a timeless storage solution for any bedroom. Crafted from solid wood with a rich cherry finish, it exudes traditional charm. Its paneled doors and antique brass hardware add elegance to the design. Inside, spacious shelves and hanging rods provide ample space for clothing and accessories. With its sturdy construction and dovetail joinery, this wardrobe is built to last for years to come.'),
+(20, 'CozyCloset', 'H 183 x W 119 x D 46', 1, 5, 27000, 'Nilkamal', 'Engineered Wood', '85 KG', 'Bedroom', '36 Months\'', 'Carpenter ', 'Introducing the Modern Wardrobe, a sleek and stylish addition to contemporary bedrooms. Featuring clean lines and a matte finish, it offers a minimalist aesthetic. The sliding doors save space while providing easy access to your wardrobe essentials. Adjustable shelves and drawers offer customizable storage options to suit your needs. Whether used in a master suite or guest room, this wardrobe combines form and function seamlessly.'),
+(21, 'SleekCabinet', '84x36x82', 1, 5, 16500, 'Spacewood', 'Engineered Wood', '168 KG', 'Bedroom', '36 Months\'', 'Carpenter ', 'Step into organization with the Walk-In Closet System, designed for maximum storage efficiency. Featuring a customizable layout with shelves, drawers, and hanging rods, it offers ample space for clothing and accessories. The modular design allows for easy installation and reconfiguration to adapt to your changing needs. With its sleek design and durable materials, it enhances the functionality of any closet space. Whether used in a small apartment or spacious home, this closet system maximizes storage while minimizing clutter.'),
+(22, 'PlushArmoire', '78x42x84', 1, 5, 19500, 'Spacewood', ' Engineered Wood', '168 KG', 'Bedroom', '36 Months\'', 'Carpenter ', 'Meet the Rustic Wardrobe, a charming storage solution for farmhouse-inspired interiors. Crafted from reclaimed wood with a distressed finish, it exudes rustic appeal. The barn-style doors and wrought iron hardware add vintage flair to the design. Inside, adjustable shelves and clothing rods provide versatile storage options. Whether used in a bedroom, hallway, or entryway, this wardrobe adds character and functionality to any space.'),
+(23, 'ModernStorage', '66x24x76', 1, 5, 24500, 'Mintwud from Pepperfry', 'Engineered Wood', '71 KG', 'Bedroom', ' 12 Months', 'Carpenter ', 'Introducing the Mirrored Wardrobe, where style meets functionality in perfect harmony. Featuring mirrored doors, it adds depth and brightness to any room while providing discreet storage. The sleek design and contemporary finish make it a versatile addition to modern interiors. Inside, adjustable shelving and hanging rods offer customizable storage solutions. Whether used as a standalone piece or integrated into a built-in closet system, this wardrobe combines practicality with elegance effortlessly.');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `product_image`
+--
+
+DROP TABLE IF EXISTS `product_image`;
+CREATE TABLE IF NOT EXISTS `product_image` (
+  `product_id` int NOT NULL,
+  `product_img` varchar(70) COLLATE utf8mb4_general_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `product_image`
+--
+
+INSERT INTO `product_image` (`product_id`, `product_img`) VALUES
+(1, 'single sofa (4).jpg'),
+(2, 's4.jpg'),
+(3, 's1.jpg'),
+(4, '18.webp'),
+(5, 's2.jpg'),
+(6, 's3.jpg'),
+(7, 'dt.jpg'),
+(8, '17.webp'),
+(9, '14.webp'),
+(10, 'dt3.jpg'),
+(11, 'chair.jpg'),
+(12, 'dt4.jpg'),
+(13, 'dt6.jpg'),
+(14, 'bd5.jpg'),
+(15, 'bd4.jpg'),
+(16, 'bd3.jpg'),
+(17, 'bd2.jpg'),
+(18, 'bd1.jpg'),
+(19, '2.webp'),
+(20, '5.webp'),
+(21, '7.webp'),
+(22, '12.webp'),
+(23, '19.webp');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `state`
+--
+
+DROP TABLE IF EXISTS `state`;
+CREATE TABLE IF NOT EXISTS `state` (
+  `state_id` int NOT NULL AUTO_INCREMENT,
+  `state_name` varchar(15) COLLATE utf8mb4_general_ci NOT NULL,
+  `country_id` int NOT NULL,
+  PRIMARY KEY (`state_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `state`
+--
+
+INSERT INTO `state` (`state_id`, `state_name`, `country_id`) VALUES
+(1, 'Gujarat', 1),
+(2, 'Delhi', 1),
+(3, 'Maharashtra', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE IF NOT EXISTS `users` (
+  `user_id` int NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(64) COLLATE utf8mb4_general_ci NOT NULL,
+  `last_name` varchar(64) COLLATE utf8mb4_general_ci NOT NULL,
+  `mobile` varchar(20) COLLATE utf8mb4_general_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `code` int NOT NULL DEFAULT 0,
+  `status` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`user_id`, `first_name`, `last_name`, `mobile`, `email`, `password`, `code`, `status`) VALUES
+
+(2, 'Rahul', 'Patel', '9876543210', 'rahul.patel@gmail.com', '$2y$10$VjRpj9Q/0duVrkk8I8i.JeMNxOLbD7eYu7x.nLknDgk8f8XL/MiAe', 0, 1),
+
+(3, 'Priya', 'Shah', '9824512365', 'priya.shah@gmail.com', '$2y$10$UDS.HTU7QJ3txZeUkXG3L.GbGE3qHendBzVhkgQBUciIFPI9E8/uO', 0, 1),
+
+(4, 'Amit', 'Joshi', '9898123456', 'amit.joshi@gmail.com', '$2y$10$6HNbZBV0vG/BsxD2zwaSYu8zKqyIhaKjjUVb.D/Uc8Vb4qvYrAVFe', 0, 1),
+
+(5, 'Neha', 'Mehta', '9909456781', 'neha.mehta@gmail.com', '$2y$10$aPoWfbQs/vMvvck7ZKDbi.vH4EuUWsjG.R7JmnCIKEqbp8EVkdvc.', 0, 1),
+
+(6, 'Karan', 'Trivedi', '9712345678', 'karan.trivedi@gmail.com', '$2y$10$hUU/H7RL46CcToyq4.V5aO.HlUKhW1wp.rI9jwfh/JubASHSmTJta', 0, 1),
+
+(7, 'Pooja', 'Desai', '9871234567', 'pooja.desai@gmail.com', '$2y$10$yLvFUe6I1nHIv0gAuSJ6ZulZk.rnbFuVDAetv35VCLCkpD889yuf.', 0, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Password reset tokens (admin-login/recover_psw.php also creates this table at runtime if missing)
+--
+
+CREATE TABLE IF NOT EXISTS `password_resets` (
+  `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `email` varchar(191) COLLATE utf8mb4_general_ci NOT NULL,
+  `token` char(64) COLLATE utf8mb4_general_ci NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `reset_kind` enum('admin','user') COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'user',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_token` (`token`),
+  KEY `idx_email_kind` (`email`,`reset_kind`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

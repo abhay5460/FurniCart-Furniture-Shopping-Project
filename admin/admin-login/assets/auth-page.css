@@ -1,0 +1,12 @@
+/* Small touches; mirrors client/login/style.css */
+::selection {
+  color: #fff;
+  background: #22c55e;
+}
+
+input.auth-btn {
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
